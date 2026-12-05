@@ -1,32 +1,24 @@
-import java.util.Arrays;
 import java.util.Stack;
 
 public class Solution32 {
     public int longestValidParentheses(String s) {
-        int res = 0, cnt = 0;
-        int[] visited = new int[s.length()];
-        Arrays.fill(visited, 0);
-        Stack<Integer> stack = new Stack<>();
-        for (int i = 0; i < s.length(); i++) {
-            char cur = s.charAt(i);
-            if (cur == '(') {
-                stack.push(i);
+        Stack<Integer> st = new Stack<>();
+        int ans = 0;
+        int n = s.length();
+        st.push(-1);
+        for (int i = 0; i < n; i++) {
+            char c = s.charAt(i);
+            if (c == '(') {
+                st.push(i);
             } else {
-                if (!stack.isEmpty()) {
-                    int left = stack.pop();
-                    visited[i] = 1;
-                    visited[left] = 1;
+                st.pop();
+                if (st.isEmpty()) {
+                    st.push(i);
+                } else {
+                    ans = Math.max(ans, i - st.peek());
                 }
             }
         }
-        for (int j : visited) {
-            if (j != 0) {
-                cnt++;
-                res = Math.max(res, cnt);
-            } else {
-                cnt = 0;
-            }
-        }
-        return res;
+        return ans;
     }
 }
